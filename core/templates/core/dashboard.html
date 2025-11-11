@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="10"> <title>Dashboard Présence</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 20px; background-color: #f4f7f6; }
+        h1 { color: #333; }
+        .container { display: flex; gap: 30px; }
+        .card { background-color: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .card h2 { margin-top: 0; }
+        .status-present { color: #28a745; font-weight: bold; }
+        .status-absent { color: #dc3545; font-weight: bold; }
+        ul { list-style-type: none; padding-left: 0; }
+        li { padding: 8px 0; border-bottom: 1px solid #eee; }
+        span { float: right; }
+    </style>
+</head>
+<body>
+
+    <h1>Dashboard de Présence (Salle: {{ salle_id }})</h1>
+    <h2>Cours Actuel: {{ nom_cours }}</h2>
+
+    <div class="container">
+        <div class="card">
+            <h2>Statistiques</h2>
+            <p><strong>Présents:</strong> {{ total_presents }}</p>
+            <p><strong>Inscrits:</strong> {{ total_inscrits }}</p>
+            <p><strong>Absents:</strong> {{ total_absents }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Liste d'Appel</h2>
+            <ul>
+                {% for etudiant in etudiants_inscrits %}
+                    <li>
+                        {{ etudiant.prenom }} {{ etudiant.nom }}
+
+                        {% if etudiant.id_etudiant in etudiants_presents_ids %}
+                            <span class="status-present">PRÉSENT ✅</span>
+                        {% else %}
+                            <span class="status-absent">ABSENT ❌</span>
+                        {% endif %}
+                    </li>
+                {% empty %}
+                    <li>Aucun étudiant n'est inscrit à ce cours.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
